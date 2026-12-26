@@ -108,8 +108,8 @@ What IFTK needs from this repo:
   Keep `bl_info["version"]` in step anyway: the Diagnostics report prints it.
 - **Never run `publish.py release/add`.** It pushes to the catalog's `main` and
   uploads a release, so every teammate gets the build straight away. Noah
-  publishes. Changes go to him as PRs. The planned catalog entry is in
-  `notes/iftk_catalog_entry.md`.
+  publishes. Changes go to him as PRs. 1.1.0 is live in the catalog; the entry
+  and open IFTK issues are in `notes/iftk_catalog_entry.md`.
 - **Be on `prod` before letting IFTK touch your Blender.** On `dev`, the add-on folder
   is a junction into this repo. IFTK's normal delete is Node's `fs.rmSync`, which
   should remove only the link. Its admin fallback uses PowerShell's
@@ -383,4 +383,5 @@ The `EXPECTED_*` lists in `tests/test_registration.py` are a deliberate contract
 Don't start these without explicit ask, but they exist:
 
 - **Mesh-attribute lightgroup creation** — operator that reads `Column`/`Row`/`Depth` mesh attributes (set in Geometry Nodes) and creates lightgroups like `Column_1`, `Column_2`. Has been prototyped as a standalone script outside this repo. See the `project_mesh_attribute_feature` memory for the design history and known caveats (each emission object can only be in one lightgroup at a time, so this needs to run once per attribute pass).
+- **Automatic lightgroups for geometry-nodes rigs** (proposed 2026-11-04, awaiting David's yes/no) — Create Lightgroups only looks at material slots, so a rig that assigns an emissive material with Set Material gets no group. Idea: also scan the evaluated result, one lightgroup per rig, no new buttons or tags. Tested on a toy scene in 5.2 with Cycles renders: Set Material rigs and rigs instancing their own geometry are found and light their own pass. When a rig instances another object that has its own lightgroup, the light goes to the source's pass, so the scan must skip shared emissive sources. Limits: rigs that switch materials with Is Viewport may be misread (untested), and objects outside the view layer can't be scanned. Related and also deferred: read emission inside shader node groups, and never overwrite hand-made lightgroups.
 - **EEVEE hybrid pipeline** — see `project_eevee_hybrid_future` memory.

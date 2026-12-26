@@ -1,6 +1,7 @@
 # Lightgroup Tools in IFTK: catalog entry and notes for Noah
 
-Proposed for a PR to `noschmo-catalog`. Not added yet. Noah publishes.
+Live in `noschmo-catalog` since 1.1.0 (released 2026-11-19). Noah publishes.
+The text below is the original proposal.
 
 ## tools/lightgroup_tools.json (source fields)
 
